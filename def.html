@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoramento de Sistemas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-2 d-none d-md-block bg-light sidebar">
+                <div class="position-sticky">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#">
+                                Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                Servidores
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                Alertas
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">
+                                Configurações
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Conteúdo Principal -->
+            <main class="col-md-10 ms-sm-auto col-lg-10 px-4">
+                <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                    <a class="navbar-brand" href="#">Monitoramento de Sistemas</a>
+                </nav>
+                
+                <!-- Cards de Métricas -->
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Uso de CPU</h5>
+                                <p class="card-text">65%</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Uso de Memória</h5>
+                                <p class="card-text">4GB / 8GB</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">Espaço em Disco</h5>
+                                <p class="card-text">250GB / 500GB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráficos -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <canvas id="graficoCPU"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tabela de Alertas -->
+                <div class="row mt-4">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Data/Hora</th>
+                                <th scope="col">Servidor</th>
+                                <th scope="col">Mensagem</th>
+                                <th scope="col">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2025-08-22 14:30</td>
+                                <td>Servidor 1</td>
+                                <td>CPU acima de 90%</td>
+                                <td><span class="badge bg-danger">Crítico</span></td>
+                            </tr>
+                            <tr>
+                                <td>2025-08-22 13:45</td>
+                                <td>Servidor 2</td>
+                                <td>Memória acima de 80%</td>
+                                <td><span class="badge bg-warning">Alerta</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Exemplo de gráfico com Chart.js
+        var ctx = document.getElementById('graficoCPU').getContext('2d');
+        var graficoCPU = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['1', '2', '3', '4', '5'],
+                datasets: [{
+                    label: 'Uso de CPU nos últimos 5 minutos',
+                    data: [65, 70, 75, 80, 85],
+                    borderColor: 'rgb(45, 318, 109)',
+                    tension: 0.1
+                }]
+            }
+        });
+    </script>
+</body>
+</html>
